@@ -1,0 +1,84 @@
+/* leaderboard/page.module.css */
+.header {
+  text-align:    center;
+  margin-bottom: 40px;
+}
+
+.title {
+  font-family:   var(--font-display);
+  font-size:     clamp(28px, 5vw, 44px);
+  font-weight:   900;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.updated {
+  font-size:  12px;
+  color:      var(--muted);
+  margin-top: 8px;
+  opacity:    0.7;
+}
+
+.tableCard { padding: 0; overflow: hidden; }
+
+.topRow td { background: rgba(124,58,237,0.06); }
+
+.rank { font-size: 20px; }
+.rankNum { font-size: 15px; color: var(--muted); font-weight: 700; }
+
+.name {
+  font-weight: 600;
+  font-size:   16px;
+  display:     flex;
+  align-items: center;
+  gap:         10px;
+}
+.crown { margin-right: -2px; }
+
+.avatar {
+  width:         28px;
+  height:        28px;
+  border-radius: 50%;
+  object-fit:    cover;
+  flex-shrink:   0;
+  border:        1px solid rgba(255,255,255,0.12);
+}
+
+.avatarFallback {
+  width:         28px;
+  height:        28px;
+  border-radius: 50%;
+  flex-shrink:   0;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  background:    rgba(124,58,237,0.25);
+  color:         var(--accent);
+  font-size:     13px;
+  font-weight:   700;
+}
+
+.starBadge {
+  display:        inline-block;
+  padding:        4px 14px;
+  background:     rgba(252,211,77,0.12);
+  border:         1px solid rgba(252,211,77,0.25);
+  border-radius:  100px;
+  color:          #fcd34d;
+  font-weight:    700;
+  font-size:      15px;
+}
+
+.empty {
+  text-align:     center;
+  padding:        60px 24px;
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  gap:            8px;
+}
+
+.cta {
+  text-align:  center;
+  margin-top:  32px;
+}

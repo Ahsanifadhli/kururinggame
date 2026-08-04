@@ -1,0 +1,166 @@
+/* GameCanvas.module.css */
+
+.wrapper {
+  position: relative;
+  display:  inline-block;
+  /* Cap by width (1024px / 100% of container) AND by height (viewport minus
+     the sticky nav + page padding), whichever is tighter — otherwise a tall
+     viewport-short window forces page scroll and the sticky nav ends up
+     covering the HUD at the top of the canvas. */
+  width: min(100%, 1024px, calc((100vh - 108px) * 1024 / 768));
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(160, 80, 255, 0.35), 0 0 0 1px rgba(160, 80, 255, 0.2);
+}
+
+.canvas {
+  display: block;
+  width:   100%;
+  height:  auto;
+  aspect-ratio: 1024 / 768;
+}
+
+/* ── HUD ─────────────────────────────────────────────── */
+.hud {
+  position:       absolute;
+  top:            0; left: 0; right: 0;
+  height:         72px;
+  display:        flex;
+  align-items:    center;
+  justify-content: space-between;
+  padding:        0 16px;
+  background:     rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+.hudLeft   { display: flex; align-items: center; gap: 6px; }
+.hudCenter { position: absolute; left: 50%; transform: translateX(-50%); }
+.hudRight  { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+
+.heart {
+  font-size: 22px;
+  line-height: 1;
+  filter: drop-shadow(0 0 4px rgba(220,50,80,0.7));
+}
+
+.starCount {
+  font-size:   22px;
+  font-weight: 700;
+  color:       #ffdc32;
+  text-shadow: 0 0 10px rgba(255,220,50,0.6);
+}
+
+.hiScore {
+  font-size:  14px;
+  color:      #82a0ff;
+  font-weight: 600;
+}
+
+/* Power-up slots */
+.slots {
+  display: flex;
+  gap: 6px;
+}
+
+.slot {
+  width:         34px;
+  height:        34px;
+  border:        1.5px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  background:    rgba(255,255,255,0.04);
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  font-size:     18px;
+  transition:    border-color 0.2s, background 0.2s;
+}
+
+.spaceHint {
+  font-size:  11px;
+  color:      rgba(200,200,200,0.7);
+}
+
+.puBar {
+  position: relative;
+  width:    120px;
+  height:   7px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.puBarFill {
+  position:      absolute;
+  left: 0; top: 0; height: 100%;
+  border-radius: 4px;
+  transition:    width 0.1s linear;
+}
+
+.puLabel {
+  position:   absolute;
+  top: 10px; left: 0;
+  font-size:  11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ── Notification ──────────────────────────────────── */
+.notif {
+  position:    absolute;
+  top:         50%;
+  left:        50%;
+  transform:   translate(-50%, -80px);
+  font-size:   22px;
+  font-weight: 800;
+  text-align:  center;
+  white-space: nowrap;
+  text-shadow: 0 0 16px currentColor;
+  pointer-events: none;
+  transition:  opacity 0.2s;
+}
+
+/* ── Overlays ──────────────────────────────────────── */
+.menuOverlay,
+.goOverlay {
+  position:       absolute;
+  bottom:         40px;
+  left:           50%;
+  transform:      translateX(-50%);
+  display:        flex;
+  gap:            16px;
+  align-items:    center;
+}
+
+.playBtn {
+  padding:        12px 32px;
+  background:     linear-gradient(135deg, #7c3aed, #4f46e5);
+  color:          #fff;
+  border:         none;
+  border-radius:  10px;
+  font-size:      18px;
+  font-weight:    800;
+  cursor:         pointer;
+  letter-spacing: 1px;
+  box-shadow:     0 4px 20px rgba(124,58,237,0.5);
+  transition:     transform 0.15s, box-shadow 0.15s;
+}
+.playBtn:hover {
+  transform:  translateY(-2px);
+  box-shadow: 0 8px 28px rgba(124,58,237,0.7);
+}
+.playBtn:active { transform: translateY(0); }
+
+.menuBtn {
+  padding:        12px 24px;
+  background:     rgba(255,255,255,0.08);
+  color:          #ccc;
+  border:         1.5px solid rgba(255,255,255,0.2);
+  border-radius:  10px;
+  font-size:      16px;
+  font-weight:    600;
+  cursor:         pointer;
+  transition:     background 0.15s;
+}
+.menuBtn:hover  { background: rgba(255,255,255,0.14); }

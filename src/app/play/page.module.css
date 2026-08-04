@@ -1,0 +1,119 @@
+/* play/page.module.css */
+.main {
+  min-height:     calc(100vh - 60px);
+  display:        flex;
+  align-items:    center;
+  justify-content: center;
+  padding:        24px 16px;
+  background:     radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,0.12) 0%, transparent 60%);
+}
+
+.canvasWrap {
+  width:     100%;
+  max-width: 1024px;
+}
+
+/* ── Loading / error state while GameCanvas chunk loads ──── */
+.canvasLoading {
+  aspect-ratio:   1024 / 768;
+  width:          100%;
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  justify-content: center;
+  gap:            14px;
+  color:          var(--muted);
+  font-size:      14px;
+  background:     rgba(255,255,255,0.03);
+  border:         1px solid var(--border);
+  border-radius:  12px;
+}
+
+.spinner {
+  width:         32px;
+  height:        32px;
+  border:        3px solid rgba(255,255,255,0.15);
+  border-top-color: var(--purple-l);
+  border-radius: 50%;
+  animation:     spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Mobile block screen ───────────────────────────────── */
+.blockScreen {
+  max-width:      440px;
+  text-align:     center;
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  gap:            14px;
+  padding:        40px 28px;
+  background:     rgba(255,255,255,0.04);
+  border:         1px solid var(--border);
+  border-radius:  20px;
+}
+
+.blockIcon  { font-size: 40px; }
+.blockTitle {
+  font-family:   var(--font-display);
+  font-size:     22px;
+  font-weight:   800;
+  letter-spacing: 1px;
+}
+.blockText {
+  color:       var(--muted);
+  font-size:   14px;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Auto-save toast ───────────────────────────────────── */
+.toast {
+  position:      fixed;
+  left:          50%;
+  bottom:        28px;
+  transform:     translateX(-50%);
+  z-index:       150;
+  width:         100%;
+  max-width:     380px;
+  background:    rgba(15,10,35,0.98);
+  border:        1px solid rgba(124,58,237,0.35);
+  border-radius: 16px;
+  padding:       18px 20px;
+  box-shadow:    0 12px 40px rgba(0,0,0,0.5), 0 0 24px rgba(124,58,237,0.15);
+  animation:     slideUp 0.3s ease;
+}
+
+.toastClose {
+  position:   absolute;
+  top:        8px;
+  right:      10px;
+  background: none;
+  border:     none;
+  color:      var(--muted);
+  font-size:  18px;
+  line-height: 1;
+  cursor:     pointer;
+  padding:    4px;
+}
+.toastClose:hover { color: var(--text); }
+
+.toastText {
+  font-size:   14px;
+  line-height: 1.6;
+  color:       var(--text);
+  padding-right: 18px;
+}
+
+.toastActions {
+  display:    flex;
+  gap:        8px;
+  flex-wrap:  wrap;
+  margin-top: 12px;
+}
